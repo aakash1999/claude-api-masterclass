@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standalone Items 1–14 · CCDV-F Practice Set 01</title>
+<style>
+:root{--ink:#1a2030;--mut:#5b6478;--line:#e3e7ef;--card:#fff;--bg:#f4f6fa;--ok:#0c7a43;--okbg:#e6f6ec;--no:#b3261e;--nobg:#fbeae9;--pick:#1f5eff;--pickbg:#eaf0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:56px}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px}
+header{padding:26px 0 10px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:700}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--mut);font-size:15px}
+.scorebar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:600;flex-wrap:wrap}
+.load{font-size:12px;color:var(--mut);font-weight:700}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:18px 0}
+.qnum{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700;margin-bottom:8px}
+.stem{font-size:16px;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;background:#fbfcfe;border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;margin:8px 0;font-size:15px;cursor:pointer;transition:.12s;font-family:inherit;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:#b9c4d8}
+.opt .L{font-weight:700;margin-right:6px}
+.opt.picked{border-color:var(--pick);background:var(--pickbg)}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--no);background:var(--nobg)}
+.opt:disabled{cursor:default;opacity:.96}
+.check{margin-top:10px;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.check:disabled{background:#aab3c5;cursor:not-allowed}
+.verdict{margin-top:10px;font-size:14px;font-weight:700;display:none}
+.verdict.ok{color:var(--ok);display:block}.verdict.no{color:var(--no);display:block}
+.kfrow{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.kf-btn{background:#fff;border:1.5px solid var(--ink);color:var(--ink);border-radius:10px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.12s}
+.kf-btn:not(:disabled):hover{background:#f4f6ff}
+.kf-btn:disabled{border-color:var(--line);color:#aab3c5;cursor:not-allowed}
+.kf-btn.active{background:var(--ink);color:#fff}
+.kf-hint{font-size:12px;color:var(--mut)}
+.kf-panel{display:none;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 1px 6px rgba(26,32,48,.06)}
+.kf-panel.open{display:block;animation:kffade .18s ease}
+@keyframes kffade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.kf-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;background:linear-gradient(135deg,#eef4ff,#f4fbf6);border-bottom:1px solid var(--line)}
+.kf-ans{font-size:15px;font-weight:800;color:var(--ok)}
+.kf-meta{display:flex;flex-wrap:wrap;gap:4px}
+.kf-meta .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700;color:var(--mut)}
+.kf-sec{padding:11px 14px;border-bottom:1px solid var(--line)}
+.kf-sec h4{font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;font-family:inherit}
+.kf-sec p{font-size:14px;margin:0;line-height:1.55}
+.kf-sec.key{background:#f2f5ff}.kf-sec.key h4{color:#2b4ecc}
+.kf-sec.why{background:#f4fbf6}.kf-sec.why h4{color:var(--ok)}
+.kf-sec.traps{background:#fdf6f5}.kf-sec.traps h4{color:#b3261e}
+.kf-sec.traps ul{list-style:none;margin:0;padding:0}
+.kf-sec.traps li{font-size:13.5px;margin:5px 0;line-height:1.5}
+.kf-sec.traps .tcode{display:inline-block;background:#fff;border:1px solid #f0d4d1;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;color:#b3261e;margin-left:4px;white-space:nowrap}
+.kf-revise{padding:9px 14px;font-size:12.5px;color:var(--mut);background:#fafbfd;border-top:1px dashed var(--line)}
+/* ---- Concept button + modal ---- */
+.cx-btn{background:#1f5eff;border:none;color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(31,94,255,.35);transition:.12s}
+.cx-btn:hover{background:#1a4fe0}
+.cx-backdrop{position:fixed;inset:0;background:rgba(16,22,38,.55);backdrop-filter:blur(2px);display:none;align-items:flex-start;justify-content:center;z-index:50;padding:26px 14px;overflow-y:auto}
+.cx-backdrop.on{display:flex}
+.cx-modal{background:#fff;border-radius:18px;max-width:880px;width:100%;box-shadow:0 18px 60px rgba(10,16,34,.35);position:relative;animation:cxpop .16s ease;margin:auto}
+@keyframes cxpop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.cx-close{position:absolute;top:12px;right:14px;background:#f1f3f9;border:none;border-radius:50%;width:34px;height:34px;font-size:18px;line-height:1;color:var(--ink);cursor:pointer;font-weight:700}
+.cx-close:hover{background:#e4e8f2}
+.cx-bodywrap{padding:26px 30px 22px}
+.cx-tpl{display:none}
+.cx-k{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#1f5eff;font-weight:800;margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cx-ns{background:#eef4ff;border:1px solid #cddcff;color:#2b4ecc;border-radius:999px;padding:1px 10px;font-size:10.5px;letter-spacing:.06em;font-weight:700}
+.cx-t{font-size:23px;font-weight:800;margin:0 0 6px;color:var(--ink)}
+.cx-s{font-size:14.5px;color:var(--mut);margin-bottom:16px}
+/* diagram primitives */
+.diag{margin:14px 0}
+.row{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;margin:10px 0}
+.col{flex:1;min-width:240px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfcfe}
+.col h5{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.col.bad{background:#fdf4f3;border-color:#f0d4d1}.col.bad h5{color:#b3261e}
+.col.good{background:#f3fbf6;border-color:#cdeede}.col.good h5{color:#0c7a43}
+.fnode{flex:1;min-width:130px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center;background:#fff}
+.fnode .big{font-size:26px;line-height:1;margin-bottom:6px}
+.fnode b{display:block;font-size:13.5px}
+.fnode span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.fnode em{display:block;font-size:11.5px;font-style:normal;color:#2b4ecc;font-weight:700;margin-top:6px}
+.fnode.wall{border-color:#8a94a8;background:#eef0f5}
+.fnode.pref{border-color:#cddcff;background:#f7f9ff}
+.fnode.bad{border-color:#f0d4d1;background:#fdf4f3}
+.fnode.good{border-color:#cdeede;background:#f3fbf6}
+.fnode.desk{border-color:#2b4ecc;background:#f2f5ff}
+.farr{align-self:center;color:#8b96ad;font-size:20px;font-weight:800;padding:0 2px}
+.mini{border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:12.5px;background:#fff;align-self:center}
+.mini.good{border-color:#cdeede;background:#f3fbf6;color:#0c7a43;font-weight:700}
+.mini.bad{border-color:#f0d4d1;background:#fdf4f3;color:#b3261e;font-weight:700}
+.note{background:#f2f5ff;border:1px solid #d6def5;border-radius:12px;padding:11px 14px;font-size:13.5px;margin:12px 0;color:#23315e}
+.note b{color:#2b4ecc}
+.rulebar{margin-top:14px;background:linear-gradient(135deg,#123c1f,#0c7a43);color:#fff;border-radius:12px;padding:12px 16px;font-size:14.5px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.grid2.small .cell{padding:9px 12px}
+.cell{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.cell b{display:block;font-size:13.5px;margin-bottom:3px}
+.cell span{display:block;font-size:12.5px;color:var(--mut)}
+.cell em{display:block;font-size:12px;font-style:normal;font-weight:700;color:#2b4ecc;margin-top:6px}
+.cell .big{font-size:24px;margin-bottom:4px}
+.cell.good{border-color:#cdeede;background:#f3fbf6}
+.cell.warn{border-color:#f0dfc2;background:#fdf9f0}
+.cell.bad{border-color:#f0d4d1;background:#fdf4f3}
+.cell.rail{border-color:#2b4ecc;background:#f2f5ff}
+.cell.food{border-color:#cdeede;background:#f3fbf6}
+.tape{display:flex;flex:1;border-radius:9px;overflow:hidden;border:1.5px solid var(--line);min-width:300px}
+.tape-row{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.tlab{font-size:12px;font-weight:800;color:var(--mut);width:110px}
+.seg{padding:9px 10px;font-size:11.5px;font-weight:700;text-align:center;line-height:1.35}
+.seg em{display:block;font-style:normal;font-weight:500;font-size:10px;opacity:.85}
+.seg.sA{background:#dce8ff;color:#1d3f9e;flex:2.4}
+.seg.sB{background:#fff2cc;color:#7a5b00;flex:2.4}
+.seg.sC{background:#ffe1dd;color:#8a2a20;flex:1.4}
+.seg.sD{background:#ffe1dd;color:#8a2a20;flex:1.2}
+.bp{align-self:center;color:#1f5eff;font-size:12px;font-weight:800;white-space:nowrap}
+.lane{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lane h5{width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}
+.lane.bad{border-color:#f0d4d1;background:#fdf4f3}.lane.bad h5{color:#b3261e}
+.lane.good{border-color:#cdeede;background:#f3fbf6}.lane.good h5{color:#0c7a43}
+.lstep{border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:11.5px;font-weight:600;background:#fff}
+.lstep.boom{border-color:#b3261e;background:#fbe3e1;color:#8a2a20;font-weight:800}
+.lstep.win{border-color:#0c7a43;background:#e2f5ea;color:#0c7a43;font-weight:800}
+.larr{color:#8b96ad;font-weight:800;font-size:14px}
+.gauge{border-radius:999px;padding:7px 16px;font-size:13px;font-weight:800;border:2px solid}
+.gauge.g{border-color:#0c7a43;background:#e2f5ea;color:#0c7a43}
+.alarm{border:2px solid #b3261e;background:#fbe3e1;color:#8a2a20;border-radius:12px;padding:11px 14px;font-size:14px;font-weight:700;margin:10px 0}
+.tl{display:flex;gap:0;margin:10px 0;border-radius:10px;overflow:hidden;border:1.5px solid var(--line)}
+.tlseg{flex:1;padding:9px 10px;text-align:center;font-size:12px;font-weight:700;background:#eef0f5;color:#3c465c}
+.tlseg.warn{background:#fff2cc;color:#7a5b00}
+.tlseg.bad{background:#ffe1dd;color:#8a2a20}
+.ladder{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.lstep.full{border:1px solid #cddcff;background:#f7f9ff;border-radius:9px;padding:8px 12px;font-size:12.5px}
+.lstep.full b{color:#2b4ecc}
+.pipe{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.pstep{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;background:#fff;text-align:center}
+.pstep.gate{border-color:#b26a00;background:#fdf6ea;color:#7a5200}
+.pstep.good{border-color:#cdeede;background:#f3fbf6;color:#0c7a43}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stack{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.lay{border:1.5px solid var(--line);border-left:5px solid #2b4ecc;border-radius:10px;padding:9px 13px;font-size:13px;background:#fbfcfe}
+.lay b{color:#2b4ecc}
+.pt{border:2px solid #b3261e;background:#fbe3e1;color:#8a2a20;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:800;margin-bottom:6px}
+.rangebar{position:relative;height:34px;border-radius:9px;background:#eef0f5;overflow:hidden;margin:6px 0 2px}
+.rangebar .fill{position:absolute;left:0;top:0;bottom:0;width:95%;background:linear-gradient(90deg,#9fd8b4,#0c7a43)}
+.rangebar .mark{position:absolute;right:4px;top:6px;bottom:6px;left:95%;color:#0c7a43;font-size:11px;font-weight:800;display:flex;align-items:center;white-space:nowrap}
+.ovl{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.ob{border:1.5px solid #f0d4d1;background:#fff;border-radius:8px;padding:4px 9px;font-size:11.5px;font-weight:700;color:#8a2a20}
+.own .ob{border-color:#cdeede;color:#0c7a43}
+
+#results{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:22px;display:none}
+#results h2{font-size:20px;margin-bottom:6px}
+.band{font-size:15px;margin:8px 0}
+.band.mut{color:var(--mut)}
+.again{margin-top:14px;background:var(--ink);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+footer{margin-top:26px;font-size:12.5px;color:var(--mut);text-align:center;padding:0 12px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:#EEF1F6;border:1px solid #E2E6EE;border-radius:4px;padding:0 .3em;color:#1a2030}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">CCDV-F Practice Set 01 · Items 1–14 · Exam Guide v1.1 (Dec 7, 2026)</div>
+  <h1>Standalone Items 1–14</h1>
+  <div class="sub">Fourteen questions on the December 7, 2026 guide, each with its own scenario, the way the real exam presents its 70 items · pick an answer to reveal it, then open Key Facts for the key fact, why it is right, and why the others are wrong</div>
+</header>
+
+<div class="scorebar">
+  <span><span id="prog">Answered 0 / 14</span> · <span id="score">Score 0</span></span>
+  <span class="load" id="loadinfo">loading…</span>
+</div>
+
+<!-- Q1 -->
+<div class="qcard" data-ans="2">
+  <div class="qnum">Question 1</div>
+  <div class="stem">A travel app gives Claude one tool, <code>search_flights</code>, and shows the text of each response as the final answer. Users who ask for a flight instead see raw arguments, such as airport codes and dates, and no flights. The logs show <code>stop_reason: "tool_use"</code> with one <code>tool_use</code> block, and the app's code never calls the tool. Which change most directly produces the intended behavior?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Set <code>tool_choice</code> to none for these requests so that the model answers in plain text instead of pausing there to call a tool.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Raise <code>max_tokens</code> so that the model has enough room to finish the whole flight search and then the final answer in one response.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Run the tool and send its result back in a new request as a <code>tool_result</code> block, then show the model's next response.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Hide any response that contains a tool call and ask the user to rephrase the request in plain words, without any airport codes.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="1">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: C</span><span class="kf-meta"><span class="chip">D2 · Messages API Mechanics</span><span class="chip">Know</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>A <code>tool_use</code> stop reason is a hand-off, not an answer: your code runs the tool and returns a <code>tool_result</code>, and only the model's next response is the final one.</p></div><div class="kf-sec why"><h4>&#10003; Why C is right</h4><p>A <code>tool_use</code> stop reason means the model paused to wait for a tool, not that it finished. The app's code has to run the tool and send the result back as a <code>tool_result</code> block in a new request; the model then continues, and that next response is the one to show.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; Turning the tool off removes the lookup the question depends on, so no flights can be found. <span class="tcode">Give something up · T4</span></li><li><b>B</b> &#8212; Nothing was cut off. The response ended because it was waiting for a tool, not for more room. <span class="tcode">Turn a dial · T3</span></li><li><b>D</b> &#8212; The model did its part. The fix belongs in the app&#x27;s code, not in the user&#x27;s wording. <span class="tcode">Burden shift · T10</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCDV-F Ep 01 (the raw Messages API) and Ep 03 (custom tools)</div></div>
+</div>
+
+<!-- Q2 -->
+<div class="qcard" data-ans="1">
+  <div class="qnum">Question 2</div>
+  <div class="stem">A refunds agent built on the Claude Agent SDK has one rule that must never be broken: no refund above five hundred dollars leaves without a manager's approval. The team wrote the rule into the system prompt. Last month the traces show the agent approved eleven large refunds on its own, each through its <code>issue_refund</code> tool. Which change enforces the rule deterministically?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Rewrite the rule more firmly in the system prompt and add two examples of refunds that must go to a manager.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Register a <code>PreToolUse</code> hook that checks the amount on every <code>issue_refund</code> call and denies any call above the limit.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Switch to a more capable model tier, so that the agent follows the approval rule on every refund without exception.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Log every <code>issue_refund</code> call and send a daily report of the large refunds to the manager for review the next morning.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="2">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: B</span><span class="kf-meta"><span class="chip">D1 · Agent SDK Construction and Hooks</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>A rule that must hold every time lives in a hook, not in a prompt. The prompt asks the model; the hook decides.</p></div><div class="kf-sec why"><h4>&#10003; Why B is right</h4><p>A system prompt asks the model to obey; it cannot make it obey. A <code>PreToolUse</code> hook runs before the tool is called, every time, whoever is asking, and one hook's deny blocks the call.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; A firmer wording is still a request to the model, and the model already broke this one eleven times. <span class="tcode">Fix it in the wrong place · T1</span></li><li><b>C</b> &#8212; A stronger model is still a model. The rule has to hold always, and no model promises that. <span class="tcode">Bigger hammer · T3</span></li><li><b>D</b> &#8212; A report the next morning finds the breach after the money has left. It records the failure. <span class="tcode">Check after, not before · T28</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCDV-F Ep 04 (hooks, guardrails and security) and Ep 02 (the Agent SDK)</div></div>
+</div>
+
+<!-- Q3 -->
+<div class="qcard" data-ans="3">
+  <div class="qnum">Question 3</div>
+  <div class="stem">A staff assistant answers questions from the company's forty-page employee handbook, which is revised about twice a year. Each request carries only the table of contents, so Claude fills in the rest from general knowledge, and it sometimes describes policies the company does not have. Staff want answers taken only from the handbook, a pointer to the passage used, and a clear <code>not found</code> when the handbook is silent. Which approach best meets these requirements?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Split the handbook into passages and build a retrieval step that selects three passages for each question before the request.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Expand the table of contents into a one-page summary and let Claude answer from that summary and its general knowledge.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Ask Claude to summarize the handbook once and send that summary with each request, so that answers come from a shorter text.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Send the whole handbook as a document with citations enabled, and instruct Claude to answer only from it or say not found.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="3">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: D</span><span class="kf-meta"><span class="chip">D6 ★ Grounding and Source Citation · new in v1.1</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>For a small, rarely changing document set, send the whole set and tell Claude to answer only from it, or say not found. Retrieval is for a corpus too big or too fresh to send whole.</p></div><div class="kf-sec why"><h4>&#10003; Why D is right</h4><p>The handbook is small and changes rarely, so the whole of it can go into the request. Citations then return the exact passage behind each claim, and a clear instruction makes Claude answer only from the document and say when it has no answer.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; Retrieval can work, but for forty pages it adds a step that can fetch the wrong passage, and it brings no citation and no not found. <span class="tcode">Over-engineering · T2</span></li><li><b>B</b> &#8212; General knowledge is exactly where the made-up policies came from. <span class="tcode">Break the stated rule · T4</span></li><li><b>C</b> &#8212; A summary is not the handbook. Details are lost, and still nothing points back to a passage. <span class="tcode">Lossy summary · T21</span></li></ul></div><div class="kf-revise">&#128205; Revise: the Dec 7 update video (grounding and source citation is a new skill)</div></div>
+</div>
+
+<!-- Q4 -->
+<div class="qcard" data-ans="0">
+  <div class="qnum">Question 4</div>
+  <div class="stem">A contract-review service calls the Messages API with the model name <code>claude-haiku-4-5</code>, an alias rather than a dated model ID. No commit, prompt, or setting changed last month. Even so, the weekly regression scores moved on a Tuesday, and reviewers noticed a slightly different summarizing style. The team wants the model's behavior to change only when they decide it should. Which change best enables that?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Replace the alias with the dated model ID in the service's configuration, so that a model change becomes a deliberate release.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Roll back to the previous application build, because a behavior change with no code change points to a faulty build.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Treat the Tuesday scores as the new baseline, so that later regressions are measured against the model's current behavior.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Run the regression on the same weekday each week, so that the scores are compared under matching conditions.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="4">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: A</span><span class="kf-meta"><span class="chip">D2 · Configuration and SDLC Integration</span><span class="chip">Diagnose</span><span class="chip">Difficulty H</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Each Claude model ID identifies a pinned version of the model. An alias does not: it points to the latest snapshot, so it can move without a commit.</p></div><div class="kf-sec why"><h4>&#10003; Why A is right</h4><p>A model ID is a pinned version: it stays the same for its lifetime. An alias points to the most recent snapshot of its minor version, so it can move with no change on the team's side. Naming the dated ID turns every model change into a release the team chooses.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; The build did not change, so the build cannot be what moved. <span class="tcode">Wrong layer · T7</span></li><li><b>C</b> &#8212; A new baseline accepts the shift without knowing what caused it. <span class="tcode">Check after, not before · T11</span></li><li><b>D</b> &#8212; The weekday was never the variable. Nothing in the team&#x27;s pipeline changed. <span class="tcode">Turn a dial · T4</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCDV-F Ep 10 (choosing your model) and Ep 11 (cost and errors)</div></div>
+</div>
+
+<!-- Q5 -->
+<div class="qcard" data-ans="1">
+  <div class="qnum">Question 5</div>
+  <div class="stem">A developer has just joined a team that owns a large repository and wants to refactor one service. Before any file changes, they want Claude Code to read the code, run a few read-only commands, and propose a plan. They will read the plan and approve it before a single edit is made. Which permission mode is built for this way of working?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span><code>default</code>, because it prompts before most edits, so the developer can refuse each change until the plan is ready.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span><code>plan</code>, because Claude reads files and runs commands to explore, and edits wait until the plan is approved.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span><code>acceptEdits</code>, because file edits are accepted automatically, so the plan and the refactoring finish without prompts.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span><code>bypassPermissions</code>, because each prompt is skipped, so the exploration is fast and nothing blocks the reading step.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="5">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: B</span><span class="kf-meta"><span class="chip">D3 · Claude Code Operation</span><span class="chip">Know</span><span class="chip">Difficulty E</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Plan mode is for looking before touching: Claude reads and explores, and no edit lands until the plan is approved.</p></div><div class="kf-sec why"><h4>&#10003; Why B is right</h4><p>Plan mode is the read first, edit later mode. Claude can read files and run commands to explore, and a file edit waits until the plan is approved.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; Default mode prompts for each edit, but it never makes the developer read and approve a plan first. <span class="tcode">Wrong tool for the job · T13</span></li><li><b>C</b> &#8212; Accepting every edit is the opposite of the stated requirement. <span class="tcode">Break the stated rule · T28</span></li><li><b>D</b> &#8212; Skipping every prompt removes the protection the developer asked for. <span class="tcode">Give something up · T4</span></li></ul></div><div class="kf-revise">&#128205; Revise: the Dec 7 update video (Claude Code operation)</div></div>
+</div>
+
+<!-- Q6 -->
+<div class="qcard" data-ans="0">
+  <div class="qnum">Question 6</div>
+  <div class="stem">An operations assistant answers questions from a monitoring system through one tool, <code>get_incidents</code>. A manager asks whether there were any outages last night, and the assistant replies, confidently, that there were none. The trace shows the tool timed out and the integration code returned an empty string as the tool result. Which diagnosis and recovery are correct?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>The failure is in the integration layer; return the timeout to the model as a tool result flagged as an error.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>The model hallucinated, so add a rule to the system prompt that it must answer only after a successful tool call.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>The tool description is too vague; rewrite it so that the model asks a narrower question about last night's outages.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>The output is inconsistent; lower the sampling temperature so that the assistant gives the same answer on each run.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="6">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: A</span><span class="kf-meta"><span class="chip">D4 · Failure-Mode Diagnosis</span><span class="chip">Diagnose</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Before fixing a wrong answer, find where it started: the code around the model or the model itself. A failed tool must reach the model as an error, never as an empty success.</p></div><div class="kf-sec why"><h4>&#10003; Why A is right</h4><p>The model was given an empty string and read it as no incidents. The defect is in the integration layer, which turned a failure into what looks like a success. A tool result flagged as an error lets the model say the lookup failed, or try again.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; The model reasoned correctly from what it was handed. The wrong part was what the code handed it. <span class="tcode">Wrong layer · T4</span></li><li><b>C</b> &#8212; The tool was called correctly. Rewording its description cannot repair what happens after it runs. <span class="tcode">Fix it in the wrong place · T22</span></li><li><b>D</b> &#8212; The answer would be just as wrong every time. The cause is not randomness. <span class="tcode">Turn a dial · T3</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCDV-F Ep 03 (custom tools) and Ep 11 (handling errors)</div></div>
+</div>
+
+<!-- Q7 -->
+<div class="qcard" data-ans="2">
+  <div class="qnum">Question 7</div>
+  <div class="stem">A chat product sends the whole conversation on every turn: a fixed six-thousand-token system prompt, then the message history, then the new user message. Prompt caching is on, with one breakpoint after the system prompt. Usage data shows the system prompt is read from cache on almost every turn, while the growing history is billed at full price and is now most of the cost. Which change most directly reduces the cost of the history without changing what the model sees?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Keep the single breakpoint and drop messages older than three turns from the request, so that less history is sent.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Add a cache breakpoint after each message in the history, so that each message is cached on its own.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Move the breakpoint to the last message of the conversation on every turn, so that the earlier turns are read from cache.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Leave the history uncached, because a conversation that keeps growing on each turn cannot match an earlier request.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="7">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: C</span><span class="kf-meta"><span class="chip">D5 ★ Cost Diagnosis and Optimization · deeper in v1.1</span><span class="chip">Diagnose</span><span class="chip">Difficulty H</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Cache writes happen only at a breakpoint, and a hit needs an identical prefix. In a conversation, move the breakpoint to the newest message each turn.</p></div><div class="kf-sec why"><h4>&#10003; Why C is right</h4><p>A cache entry is written only at a breakpoint. With one fixed after the system prompt, the history is never written and so never read. If the breakpoint sits on the last message each turn, the next request begins with exactly the same content, and all of it but the new message is a cache read.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; Cutting history changes what the model sees, which the question rules out. <span class="tcode">Break the stated rule · T21</span></li><li><b>B</b> &#8212; Only the longest prefix before the last breakpoint is reused, and the limit is four breakpoints. <span class="tcode">Over-engineering · T2</span></li><li><b>D</b> &#8212; The history grows, but everything before the new message is identical to the previous request. <span class="tcode">Myth · T8</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCDV-F Ep 11 (prompt caching and token costs)</div></div>
+</div>
+
+<!-- Q8 -->
+<div class="qcard mr" data-ans="0,2">
+  <div class="qnum">Question 8 · Select TWO</div>
+  <div class="stem">A team keeps its Claude Code instructions in one large <code>CLAUDE.md</code> file. It includes Python naming rules that matter only when Claude edits files under <code>services/</code>, and a line asking Claude to run the linter after every edit, which Claude sometimes skips. The team wants the naming rules loaded only for those files, and the lint step to run every time without relying on the model. Which TWO changes meet these requirements? (Select TWO.)</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Move the naming rules into a Rules file whose <code>paths</code> frontmatter lists the <code>services/</code> folder, so they load only for those files.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Keep the naming rules in <code>CLAUDE.md</code> and mark them as important, so that Claude applies them only where they are relevant.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Register a hook that runs the linter after each file edit event, so that the step no longer depends on Claude's choice.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Move the naming rules into the system prompt of a subagent that the team calls by hand before each Python change.</button>
+  <button class="opt" data-j="4"><span class="L">E.</span>Save the lint command as a slash command and add a reminder to run it at the end of the <code>CLAUDE.md</code> file.</button>
+  <button class="check" disabled>Check answer</button>
+  <div class="kfrow"><button class="cx-btn" data-q="8">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="verdict"></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answers: A + C</span><span class="kf-meta"><span class="chip">D3 ★ Claude Code Customization and Extension · new in v1.1</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Match the job to the part: rules that apply to some files go in a Rules file with <code>paths</code>; a step that must run every time goes in a hook.</p></div><div class="kf-sec why"><h4>&#10003; Why A and C are right</h4><p>Two jobs, two parts. A Rules file with <code>paths</code> frontmatter loads only when Claude works on matching files, which keeps <code>CLAUDE.md</code> focused. A hook runs on every matching event, so the linter no longer depends on the model choosing to run it.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; Marking a line important does not stop it loading for every other file. <span class="tcode">Turn a dial · T9</span></li><li><b>D</b> &#8212; A subagent someone must remember to call is not a rule that loads by itself. <span class="tcode">Wrong mechanism · T13</span></li><li><b>E</b> &#8212; A reminder is still the model, or the developer, choosing to run it. <span class="tcode">Relying on the model · T10</span></li></ul></div><div class="kf-revise">&#128205; Revise: the Dec 7 update video (customization is a new skill) and CCDV-F Ep 04 (hooks)</div></div>
+</div>
+
+<!-- Q9 -->
+<div class="qcard" data-ans="3">
+  <div class="qnum">Question 9</div>
+  <div class="stem">A nightly job classifies twelve thousand support tickets through the Messages API with a plain HTTP client that has no automatic retries. On busy nights the API answers some calls with a 529 <code>overloaded_error</code>, and the job marks those tickets as failed and moves on. Staff rerun them by hand the next morning, and the same tickets then succeed. Which change most directly reduces the number of failed tickets?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Increase the client timeout so that each call waits longer for a response before the job marks the ticket as failed.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Log the response body of each failed call and send a weekly report to the API provider so that the cause can be investigated.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Set the failed tickets aside for a second run the next morning, so that the main job finishes on time and nothing is lost.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Treat the overloaded response as a temporary one, and retry those calls with exponential backoff before marking a ticket as failed.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="9">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: D</span><span class="kf-meta"><span class="chip">D2 ★ Integration Resilience · deeper in v1.1</span><span class="chip">Diagnose</span><span class="chip">Difficulty E</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Read the error before you retry. Overloaded, rate limit and timeout can work a minute from now, so wait and try again. An invalid request never will.</p></div><div class="kf-sec why"><h4>&#10003; Why D is right</h4><p>Overloaded means the service is too busy right now, not that the request is wrong. The same request succeeds a little later, as the morning reruns show, so waiting and trying again fixes it.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; The call was answered quickly with an error. Waiting longer cannot change that answer. <span class="tcode">Turn a dial · T4</span></li><li><b>B</b> &#8212; The cause is already known from the status code, and a report fixes no tickets. <span class="tcode">Check after, not before · T28</span></li><li><b>C</b> &#8212; It automates the morning cleanup and leaves every busy night failing the same way. <span class="tcode">Treats the symptom · T18</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCDV-F Ep 11 (handling errors)</div></div>
+</div>
+
+<!-- Q10 -->
+<div class="qcard mr" data-ans="1,4">
+  <div class="qnum">Question 10 · Select TWO</div>
+  <div class="stem">A developer builds a web demo that calls the Messages API directly from the browser, with the API key inside the JavaScript bundle under a renamed variable. Within days the month's spend doubles on requests the team never made. The team wants the key safe and the demo still working. Which TWO actions should the team take? (Select TWO.)</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Rename the key variable in the bundle and minify the code, so that the key cannot be read in the page source.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Move the API call out of the browser to a small server that holds the key and calls the model for the page.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Move the key into a prompt template that is assembled at runtime, so that it stays out of the page's source files.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Keep the key in the browser and set a monthly spend limit on its workspace, so that any misuse is capped.</button>
+  <button class="opt" data-j="4"><span class="L">E.</span>Disable or delete the exposed key and issue a new one that only the server holds from then on.</button>
+  <button class="check" disabled>Check answer</button>
+  <div class="kfrow"><button class="cx-btn" data-q="10">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="verdict"></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answers: B + E</span><span class="kf-meta"><span class="chip">D7 ★ API Key and Credential Handling · deeper in v1.1</span><span class="chip">Diagnose</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>A key never belongs in source control, client-side code, or prompts. A leaked key is disabled or deleted, not hidden better.</p></div><div class="kf-sec why"><h4>&#10003; Why B and E are right</h4><p>Two faults, two fixes. A key in client-side code is public, so the call has to move to a server the browser cannot read into. And the exposed key is already in other people's hands, so it has to be disabled or deleted and replaced.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; Minifying is a slower read for a person, not a wall. The key still ships to every visitor. <span class="tcode">Hides it, does not remove it · T8</span></li><li><b>C</b> &#8212; A prompt is one of the three places a key must never be. <span class="tcode">Fix it in the wrong place · T9</span></li><li><b>D</b> &#8212; A cap limits the bill. It leaves the key in the open. <span class="tcode">Treats the symptom · T26</span></li></ul></div><div class="kf-revise">&#128205; Revise: the Dec 7 update video (key handling went deeper on Dec 7)</div></div>
+</div>
+
+<!-- Q11 -->
+<div class="qcard" data-ans="0">
+  <div class="qnum">Question 11</div>
+  <div class="stem">An insurer processes claims through nine fixed steps in a fixed order. Each step is approved by a named internal system, and every step must be logged for the regulator. A vendor proposes an agent that plans its own route through the claims systems, choosing its next step from the documents it reads. The compliance team asks whether that design fits the audit requirement. Which architecture best fits these requirements?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>A workflow with the nine steps predefined in code, because the order is fixed and each step is logged where it runs.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>The agent, because it can adapt its route to each claim, and its logs can be reviewed afterward to confirm each step.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>The agent with a more capable model, because a stronger planner is less likely to skip a required step on a difficult claim.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>A workflow in which the model decides the order of the steps at the start of each claim, and the code then runs them.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="11">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: A</span><span class="kf-meta"><span class="chip">D1 · Architecture and Runtime Selection</span><span class="chip">Decide</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>When the steps and their order are fixed and every step must be logged, write a workflow. An agent is for work where the steps cannot be known in advance.</p></div><div class="kf-sec why"><h4>&#10003; Why A is right</h4><p>The steps, their order and their logging are all fixed and audited, which is what a workflow is for: your code runs the steps in the order it was given. An agent plans its own steps, so the route becomes something to be checked after the fact.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; A route reviewed afterward is a route that was never under control. <span class="tcode">Check after, not before · T28</span></li><li><b>C</b> &#8212; A better planner still plans its own route, and the regulator asked for a fixed one. <span class="tcode">Bigger hammer · T3</span></li><li><b>D</b> &#8212; The regulator fixes the order. A model choosing the order is the agent again. <span class="tcode">Break the stated rule · T24</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCDV-F Ep 02 (the Agent SDK) and Ep 05 (subagents and orchestration)</div></div>
+</div>
+
+<!-- Q12 -->
+<div class="qcard" data-ans="2">
+  <div class="qnum">Question 12</div>
+  <div class="stem">A support team replaces human review with a model-based grader that marks five thousand drafted replies a day as acceptable or not, using a short rubric. A week later the support lead samples the results: the grader passes many replies that people had rejected, mostly for an apologetic closing line that the rubric never mentions. Which step would most directly have prevented this?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Let the grader review its own decisions each night and reverse any that it then judges too lenient.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Switch the grader to the most capable model tier, so that its judgment comes closer to the judgment of the support lead.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Compare the grader's marks with a set of replies already graded by people, and correct the rubric wherever the two disagree.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Double the length of the rubric with more general rules about quality, and release the new version on the same day.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="12">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: C</span><span class="kf-meta"><span class="chip">D4 ★ Evaluation Design · new in v1.1</span><span class="chip">Diagnose</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Check the grader against answers people already graded before you trust one mark it makes. Fix the rubric where the two disagree.</p></div><div class="kf-sec why"><h4>&#10003; Why C is right</h4><p>A grader is fast, and it earns trust only by matching people. On replies that people already graded, the grader's marks are compared with theirs, and wherever they disagree the rubric is fixed before anything is scaled up.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; The same grader that passed the replies is asked to judge itself. <span class="tcode">Self-review · T17</span></li><li><b>B</b> &#8212; A stronger grader that nobody checked is still a grader nobody checked. <span class="tcode">Bigger hammer · T3</span></li><li><b>D</b> &#8212; More rules written in the same room, with no comparison to what people reject. <span class="tcode">Turn a dial · T30</span></li></ul></div><div class="kf-revise">&#128205; Revise: the Dec 7 update video (evaluation design is a new skill)</div></div>
+</div>
+
+<!-- Q13 -->
+<div class="qcard" data-ans="1">
+  <div class="qnum">Question 13</div>
+  <div class="stem">A shipping assistant uses a <code>get_shipment</code> tool that returns the full database row: about sixty fields, including internal audit timestamps and warehouse coordinates. In long sessions the assistant becomes slower and costlier, and it sometimes cites a status field that the operations team no longer updates. Traces show each row takes more room in the context than the conversation around it. Which change most directly addresses the cause?</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Move the delivery date to the first field of the response and keep all sixty fields, so that the model reads it before anything else.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Return only the few fields the assistant needs for its next step, with stable identifiers rather than internal reference codes.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Add a second tool, <code>get_delivery_date_only</code>, and instruct the assistant to prefer it whenever the user asks about timing.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Raise the context window limit for the assistant, so that the full rows fit in the session without slowing it down.</button>
+  <div class="kfrow"><button class="cx-btn" data-q="13">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answer: B</span><span class="kf-meta"><span class="chip">D8 · Tool Design and Response Shaping</span><span class="chip">Diagnose</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Design a tool's response to carry only what the model needs for its next step. Every extra field is paid for on every turn.</p></div><div class="kf-sec why"><h4>&#10003; Why B is right</h4><p>A tool result is read every time the model thinks, so a sixty-field row is paid for on every step. Returning only the fields the next step needs keeps the context small, and the unused status field stops being quoted.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>A</b> &#8212; Reordering sixty fields still sends sixty fields on every turn. <span class="tcode">Treats the symptom · T4</span></li><li><b>C</b> &#8212; It adds a second tool to maintain and leaves the oversized row in place. <span class="tcode">Adds a tool · T12</span></li><li><b>D</b> &#8212; The context window is a property of the model. There is no such setting to raise. <span class="tcode">Phantom feature · T5</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCDV-F Ep 03 (custom tools)</div></div>
+</div>
+
+<!-- Q14 -->
+<div class="qcard mr" data-ans="0,3">
+  <div class="qnum">Question 14 · Select TWO</div>
+  <div class="stem">An intake pipeline asks Claude to return each incoming email as JSON and reads the result with a strict parser in the billing system. On about two percent of emails the response arrives as JSON inside a markdown code fence, or with a sentence before the JSON, and the parser throws an exception that stops the batch. The team wants the downstream code protected from this. Which TWO changes together best protect the pipeline? (Select TWO.)</div>
+  <button class="opt" data-j="0"><span class="L">A.</span>Request a structured output with a JSON schema, so that the response is guaranteed to conform to the expected shape.</button>
+  <button class="opt" data-j="1"><span class="L">B.</span>Add a firmer line to the prompt asking for valid JSON and no commentary, then keep the same parser.</button>
+  <button class="opt" data-j="2"><span class="L">C.</span>Catch the parser exception and insert an empty record for that email, so that the batch continues without stopping.</button>
+  <button class="opt" data-j="3"><span class="L">D.</span>Validate every response against the schema before use, and route anything that fails to a review queue instead of stopping the batch.</button>
+  <button class="opt" data-j="4"><span class="L">E.</span>Raise <code>max_tokens</code> so that long emails have room for the full JSON and no part of the output is cut off.</button>
+  <button class="check" disabled>Check answer</button>
+  <div class="kfrow"><button class="cx-btn" data-q="14">Concept</button><button class="kf-btn" disabled>Key Facts</button><span class="kf-hint">unlocks after you answer</span></div>
+  <div class="verdict"></div>
+  <div class="kf-panel"><div class="kf-head"><span class="kf-ans">Answers: A + D</span><span class="kf-meta"><span class="chip">D6 · Structured Output and Defensive Parsing</span><span class="chip">Diagnose</span><span class="chip">Difficulty M</span></span></div><div class="kf-sec key"><h4>&#10022; Key Fact</h4><p>Make the output valid at the source with a schema, and still validate before you use it. Downstream code is protected by both layers.</p></div><div class="kf-sec why"><h4>&#10003; Why A and D are right</h4><p>Two layers. A structured output with a schema makes the response conform to the expected shape in the first place. Validating each response before use then guards the billing system against anything that still slips through, without stopping the batch.</p></div><div class="kf-sec traps"><h4>&#9888; Trap Radar &#8212; why the others are wrong</h4><ul><li><b>B</b> &#8212; The prompt already asks for JSON, and two percent of answers ignore it. <span class="tcode">Relying on the model · T1</span></li><li><b>C</b> &#8212; An empty record looks like a success to the billing system. <span class="tcode">Error hiding · T6</span></li><li><b>E</b> &#8212; Nothing was cut off. The JSON came wrapped in other text. <span class="tcode">Turn a dial · T3</span></li></ul></div><div class="kf-revise">&#128205; Revise: CCDV-F Ep 07 (structured output handling)</div></div>
+</div>
+
+<div class="cx-backdrop" id="cxBk">
+ <div class="cx-modal" role="dialog" aria-modal="true" aria-label="Concept explainer">
+  <button class="cx-close" id="cxCloseBtn" aria-label="Close">&times;</button>
+  <div class="cx-bodywrap" id="cxBody"></div>
+ </div>
+</div>
+
+<div id="results">
+  <h2 id="rline"></h2>
+  <div class="band" id="rband"></div>
+  <div class="band mut">Multiple-response items are scored all-or-nothing: exactly two answers, as the item states.</div><div class="band mut">Real exam: 70 standalone items, 120 minutes (about 1 min 43 s each), 720 of 1,000 to pass. 10 of the 70 are unscored and unmarked.</div>
+  <button class="again" onclick="location.reload()">Reset quiz</button>
+</div>
+
+<footer>PeaceOfCode · Claude Certified Developer Foundations course · Unofficial practice questions — not affiliated with Anthropic</footer>
+
+<div class="cx-tpl" id="cxT1">
+<div class="cx-k">Question 1 · Messages API Mechanics <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The clerk with the hand out</div>
+<div class="cx-s">at a bank counter the clerk reads your form, says the passbook is needed, and waits. You do not hold up the form as the answer. You fetch the passbook and hand it over.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Give something up · Turn a dial · Burden shift</span><em>T4 · T3 · T10</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: A <code>tool_use</code> stop reason is a hand-off, not an answer: your code runs the tool and returns a <code>tool_result</code>, and only the model's next response is the final one.</div>
+</div>
+<div class="cx-tpl" id="cxT2">
+<div class="cx-k">Question 2 · Agent SDK Construction and Hooks <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The railway crossing gate</div>
+<div class="cx-s">a request to drivers is a signboard, and a gate is a gate. It comes down on time whether or not the driver meant to stop.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Fix it in the wrong place · Bigger hammer · Check after, not before</span><em>T1 · T3 · T28</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: A rule that must hold every time lives in a hook, not in a prompt. The prompt asks the model; the hook decides.</div>
+</div>
+<div class="cx-tpl" id="cxT3">
+<div class="cx-k">Question 3 · Grounding and Source Citation <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The open-book exam</div>
+<div class="cx-s">the book is on the desk, so every answer has to come from the book, with the page number. And if the book does not have it, the honest answer is that it is not in the book.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Over-engineering · Break the stated rule · Lossy summary</span><em>T2 · T4 · T21</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: For a small, rarely changing document set, send the whole set and tell Claude to answer only from it, or say not found. Retrieval is for a corpus too big or too fresh to send whole.</div>
+</div>
+<div class="cx-tpl" id="cxT4">
+<div class="cx-k">Question 4 · Configuration and SDLC Integration <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The jar in the kitchen</div>
+<div class="cx-s">the label says latest, and the batch number says exactly which batch. Latest can be a new batch next month. The batch number is the same jar, always.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Wrong layer · Check after, not before · Turn a dial</span><em>T7 · T11 · T4</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Each Claude model ID identifies a pinned version of the model. An alias does not: it points to the latest snapshot, so it can move without a commit.</div>
+</div>
+<div class="cx-tpl" id="cxT5">
+<div class="cx-k">Question 5 · Claude Code Operation <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The architect&#x27;s first visit</div>
+<div class="cx-s">before a wall moves, the architect walks the house, measures, and draws the plan. Nobody picks up a hammer until you sign it.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Wrong tool for the job · Break the stated rule · Give something up</span><em>T13 · T28 · T4</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Plan mode is for looking before touching: Claude reads and explores, and no edit lands until the plan is approved.</div>
+</div>
+<div class="cx-tpl" id="cxT6">
+<div class="cx-k">Question 6 · Failure-Mode Diagnosis <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The helper sent to the stockroom</div>
+<div class="cx-s">the light was off, he could not check a thing, and he came back saying nothing. So the shopkeeper tells you, we do not have it. The helper needed to say, I could not look.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Wrong layer · Fix it in the wrong place · Turn a dial</span><em>T4 · T22 · T3</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Before fixing a wrong answer, find where it started: the code around the model or the model itself. A failed tool must reach the model as an error, never as an empty success.</div>
+</div>
+<div class="cx-tpl" id="cxT7">
+<div class="cx-k">Question 7 · Cost Diagnosis and Optimization <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The stamp on a growing letter</div>
+<div class="cx-s">a stamp only works on text that matches exactly. A stamp fixed under the letterhead never reaches the pages added since. The stamp has to sit under the last line each time.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Break the stated rule · Over-engineering · Myth</span><em>T21 · T2 · T8</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Cache writes happen only at a breakpoint, and a hit needs an identical prefix. In a conversation, move the breakpoint to the newest message each turn.</div>
+</div>
+<div class="cx-tpl" id="cxT8">
+<div class="cx-k">Question 8 · Claude Code Customization and Extension <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The notice board inside the wing</div>
+<div class="cx-s">a notice pinned at the main gate is read by everyone who enters, and a notice inside the chemistry wing is read only by people going there. And the scanner at the mall gate checks every bag, every time. Nobody asks it nicely.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Turn a dial · Wrong mechanism · Relying on the model</span><em>T9 · T13 · T10</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Match the job to the part: rules that apply to some files go in a Rules file with <code>paths</code>; a step that must run every time goes in a hook.</div>
+</div>
+<div class="cx-tpl" id="cxT9">
+<div class="cx-k">Question 9 · Integration Resilience <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The lunch sign at the shop counter</div>
+<div class="cx-s">closed for lunch, back at two means wait and come back. It does not mean the shop has shut for good.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Turn a dial · Check after, not before · Treats the symptom</span><em>T4 · T28 · T18</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Read the error before you retry. Overloaded, rate limit and timeout can work a minute from now, so wait and try again. An invalid request never will.</div>
+</div>
+<div class="cx-tpl" id="cxT10">
+<div class="cx-k">Question 10 · API Key and Credential Handling <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The key under the doormat</div>
+<div class="cx-s">renaming the mat or hiding it deeper does not move the key inside the house. The key goes behind the counter, and a key that was already copied gets a new lock.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Hides it, does not remove it · Fix it in the wrong place · Treats the symptom</span><em>T8 · T9 · T26</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: A key never belongs in source control, client-side code, or prompts. A leaked key is disabled or deleted, not hidden better.</div>
+</div>
+<div class="cx-tpl" id="cxT11">
+<div class="cx-k">Question 11 · Architecture and Runtime Selection <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The train and the taxi</div>
+<div class="cx-s">a train runs a fixed route and logs every station it stops at. A taxi picks its own way through the traffic. The regulator asked for the train's logbook.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Check after, not before · Bigger hammer · Break the stated rule</span><em>T28 · T3 · T24</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: When the steps and their order are fixed and every step must be logged, write a workflow. An agent is for work where the steps cannot be known in advance.</div>
+</div>
+<div class="cx-tpl" id="cxT12">
+<div class="cx-k">Question 12 · Evaluation Design <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The new teacher</div>
+<div class="cx-s">before she marks a hundred answer sheets, the head of the department hands her ten that the department already marked. If her marks match, she can do the rest.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Self-review · Bigger hammer · Turn a dial</span><em>T17 · T3 · T30</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Check the grader against answers people already graded before you trust one mark it makes. Fix the rubric where the two disagree.</div>
+</div>
+<div class="cx-tpl" id="cxT13">
+<div class="cx-k">Question 13 · Tool Design and Response Shaping <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The full ledger</div>
+<div class="cx-s">you ask the shopkeeper for one price and he hands over the whole stock register. You find the price, but you had to carry the register home first.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Treats the symptom · Adds a tool · Phantom feature</span><em>T4 · T12 · T5</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Design a tool's response to carry only what the model needs for its next step. Every extra field is paid for on every turn.</div>
+</div>
+<div class="cx-tpl" id="cxT14">
+<div class="cx-k">Question 14 · Structured Output and Defensive Parsing <span class="cx-ns">concept only &#8212; no answer inside</span></div>
+<div class="cx-t">The form with boxes</div>
+<div class="cx-s">a roll number written in its boxes can be read by a machine. A letter that mentions the roll number somewhere cannot, until somebody checks it.</div>
+<div class="diag"><div class="row" style="justify-content:center">
+ <div class="fnode"><div class="big">&#128578;</div><b>The model, in the picture</b><span>Claude does exactly what this picture says, and no more</span><em>read the last line of the stem first</em></div>
+ <span class="farr">&#10148;</span>
+ <div class="fnode bad"><div class="big">&#9888;</div><b>Where the wrong options break it</b><span>Relying on the model · Error hiding · Turn a dial</span><em>T1 · T6 · T3</em></div>
+</div>
+<div class="note">Every wrong option here is one of these habits. Name the habit an option tries, and the option goes out.</div></div>
+<div class="rulebar">&#127991; The one rule: Make the output valid at the source with a schema, and still validate before you use it. Downstream code is protected by both layers.</div>
+</div>
+
+<script>
+(function(){
+var cards=[].slice.call(document.querySelectorAll('.qcard'));
+var total=cards.length,answered=0,correct=0;
+document.getElementById('loadinfo').textContent=total+' / 14 questions loaded';
+var bk=document.getElementById('cxBk');
+function cxCls(){bk.classList.remove('on');document.getElementById('cxBody').innerHTML='';}
+document.getElementById('cxCloseBtn').addEventListener('click',cxCls);
+bk.addEventListener('click',function(e){if(e.target===bk)cxCls();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')cxCls();});
+[].forEach.call(document.querySelectorAll('.cx-btn'),function(b){
+ b.addEventListener('click',function(){
+  var t=document.getElementById('cxT'+b.getAttribute('data-q'));
+  if(!t)return;
+  document.getElementById('cxBody').innerHTML=t.innerHTML;
+  bk.classList.add('on');
+ });
+});
+[].forEach.call(document.querySelectorAll('.kf-btn'),function(b){
+ b.addEventListener('click',function(){
+  var p=b.closest('.qcard').querySelector('.kf-panel');
+  p.classList.toggle('open');var on=p.classList.contains('open');
+  b.classList.toggle('active',on);
+  b.textContent=on?'Hide Key Facts':'Key Facts';
+ });
+});
+document.getElementById('prog').textContent='Answered 0 / '+total;
+function bar(){document.getElementById('prog').textContent='Answered '+answered+' / '+total;document.getElementById('score').textContent='Score '+correct}
+function fin(){if(answered===total){var r=document.getElementById('results');r.style.display='block';document.getElementById('rline').textContent='You scored '+correct+' / '+total;
+var b;if(correct>=12)b='Exam-ready on these items — you are thinking like a production owner.';else if(correct>=9)b='Close — replay your misses and name the trap that caught you.';else b='Revise the episodes listed in the walkthrough, rest a day, then rerun these items cold.';
+document.getElementById('rband').textContent=b;r.scrollIntoView({behavior:'smooth'})}}
+cards.forEach(function(c){
+var ans=c.getAttribute('data-ans').split(',').map(Number);
+var opts=[].slice.call(c.querySelectorAll('.opt'));
+var isMR=c.classList.contains('mr');
+if(!isMR){
+ opts.forEach(function(b){b.addEventListener('click',function(){
+  if(c.getAttribute('data-done'))return;c.setAttribute('data-done','1');answered++;var kb=c.querySelector('.kf-btn');if(kb)kb.disabled=false;
+  var j=+b.getAttribute('data-j');
+  opts.forEach(function(x){x.disabled=true;var k=+x.getAttribute('data-j');if(ans.indexOf(k)>-1)x.classList.add('right')});
+  if(ans.indexOf(j)>-1){correct++;b.classList.add('right')}else{b.classList.add('wrong')}
+  bar();fin();
+ })});
+}else{
+ var chk=c.querySelector('.check'),v=c.querySelector('.verdict'),sel=[];
+ opts.forEach(function(b){b.addEventListener('click',function(){
+  if(c.getAttribute('data-done'))return;
+  var j=+b.getAttribute('data-j'),ix=sel.indexOf(j);
+  if(ix>-1){sel.splice(ix,1);b.classList.remove('picked')}
+  else if(sel.length<2){sel.push(j);b.classList.add('picked')}
+  chk.disabled=(sel.length!==2);
+ })});
+ chk.addEventListener('click',function(){
+  if(c.getAttribute('data-done')||sel.length!==2)return;c.setAttribute('data-done','1');answered++;var kb=c.querySelector('.kf-btn');if(kb)kb.disabled=false;
+  var win=ans.every(function(a){return sel.indexOf(a)>-1});
+  opts.forEach(function(x){x.disabled=true;var k=+x.getAttribute('data-j');
+   if(ans.indexOf(k)>-1)x.classList.add('right');else if(sel.indexOf(k)>-1)x.classList.add('wrong');
+   x.classList.remove('picked')});
+  if(win){correct++;v.textContent='Correct — both selected answers match.';v.className='verdict ok'}
+  else{v.textContent='Not quite — the correct pair is highlighted in green.';v.className='verdict no'}
+  bar();fin();
+ });
+}
+});
+})();
+</script>
+</body>
+</html>
